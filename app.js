@@ -14,6 +14,7 @@ const Storage = {
 let currentPage = 'welcome';
 let wizardStep = 1;
 let wizardData = {};
+let editHabitIndex = -1;
 let diagnosisAnswers = [];
 let currentDiagnosisQ = 0;
 
@@ -61,6 +62,8 @@ function goBack() {
   else if (currentPage === 'diagnosis') { goToPage('wizard'); }
   else if (currentPage === 'report') { goToPage('diagnosis'); }
   else if (currentPage === 'detail') { goToPage('home'); }
+  else if (currentPage === 'custom-micro') { goToPage('wizard'); }
+  else if (currentPage === 'edit-habit') { goToPage('detail'); }
   else if (currentPage === 'theory') { goToPage('profile'); }
   else { goToPage('home'); }
 }
@@ -105,6 +108,7 @@ function renderHome() {
         ${currentStreak > 0 ? `<div class="streak-badge"><span class="fire">🔥</span>${currentStreak}</div>` : ''}
       </div>`;
   }).join('');
+  checkFeedback();
 }
 
 function isCheckedToday(habit, todayStr) {
@@ -421,7 +425,7 @@ function renderMicroOptions() {
   wizardData.plans = plans;
 
   const container = document.getElementById('micro-options');
-  container.innerHTML = plans.map((plan, i) => `
+  let html = plans.map((plan, i) => `
     <div class="option-card" onclick="selectMicro(this, '${plan.behavior.replace(/'/g, "\\'")}', ${i})">
       <div class="option-icon">${plan.icon}</div>
       <div class="option-text">
@@ -431,6 +435,20 @@ function renderMicroOptions() {
       <div class="check-mark">✓</div>
     </div>
   `).join('');
+
+  // 添加"自定义微行为"卡片
+  html += `
+    <div class="option-card custom-option" onclick="openCustomMicro()">
+      <div class="option-icon">✍️</div>
+      <div class="option-text">
+        <h4>自定义</h4>
+        <p>根据黄金行为理论，写下你自己的微行为</p>
+      </div>
+      <div class="check-mark">›</div>
+    </div>
+  `;
+
+  container.innerHTML = html;
 }
 
 function selectMicro(card, behavior, planIndex) {
@@ -464,6 +482,111 @@ function finishWizard() {
   });
   Storage.set('habits', habits);
   goToPage('home');
+}
+
+// ===== 自定义微行为 =====
+function openCustomMicro() {
+  goToPage('custom-micro');
+}
+
+function finishCustomMicro() {
+  const behavior = document.getElementById('custom-behavior').value.trim();
+  const anchor = document.getElementById('custom-anchor').value.trim();
+  const environment = document.getElementById('custom-environment').value.trim();
+  const celebrate = document.getElementById('custom-celebrate').value.trim();
+  if (!behavior) { alert('请填写微行为'); return; }
+
+  const habits = Storage.get('habits') || [];
+  habits.push({
+    id: Date.now(),
+    goal: wizardData.goal,
+    microBehavior: behavior,
+    diagnosis: wizardData.diagnosis || {},
+    plan: {
+      behavior: behavior,
+      anchor: anchor || '每天固定时间',
+      environment: environment || '保持现有环境',
+      celebrate: celebrate || '完成后的自我肯定',
+      level: '自定义'
+    },
+    streak: 0,
+    total: 0,
+    checkins: [],
+    createdAt: new Date().toISOString(),
+    icon: '✍️'
+  });
+  Storage.set('habits', habits);
+  goToPage('home');
+}
+
+// ===== 编辑习惯 =====
+function openEditHabit() {
+  const habits = Storage.get('habits') || [];
+  const h = habits[currentDetailIndex];
+  if (!h) return;
+  editHabitIndex = currentDetailIndex;
+  document.getElementById('edit-goal').value = h.goal || '';
+  document.getElementById('edit-behavior').value = h.microBehavior || '';
+  document.getElementById('edit-anchor').value = (h.plan && h.plan.anchor) || '';
+  document.getElementById('edit-environment').value = (h.plan && h.plan.environment) || '';
+  document.getElementById('edit-celebrate').value = (h.plan && h.plan.celebrate) || '';
+  goToPage('edit-habit');
+}
+
+function saveEditHabit() {
+  const habits = Storage.get('habits') || [];
+  if (editHabitIndex < 0 || editHabitIndex >= habits.length) return;
+  const h = habits[editHabitIndex];
+  h.goal = document.getElementById('edit-goal').value.trim() || h.goal;
+  h.microBehavior = document.getElementById('edit-behavior').value.trim() || h.microBehavior;
+  h.plan = h.plan || {};
+  h.plan.anchor = document.getElementById('edit-anchor').value.trim() || h.plan.anchor;
+  h.plan.environment = document.getElementById('edit-environment').value.trim() || h.plan.environment;
+  h.plan.celebrate = document.getElementById('edit-celebrate').value.trim() || h.plan.celebrate;
+  Storage.set('habits', habits);
+  goToPage('detail');
+  openDetail(editHabitIndex);
+}
+
+// ===== 反馈监控 =====
+function checkFeedback() {
+  const habits = Storage.get('habits') || [];
+  const card = document.getElementById('feedback-card');
+  if (!card) return;
+
+  // 找创建超过3天、但完成率低于30%的习惯
+  const now = new Date();
+  const lowPerformers = habits.filter(h => {
+    const created = new Date(h.createdAt);
+    const daysSince = Math.floor((now - created) / (1000 * 60 * 60 * 24));
+    if (daysSince < 3) return false;
+    const total = h.total || 0;
+    const rate = total / daysSince;
+    return rate < 0.3;
+  });
+
+  if (lowPerformers.length === 0) {
+    card.style.display = 'none';
+    return;
+  }
+
+  const h = lowPerformers[0];
+  card.style.display = 'block';
+  card.innerHTML = `
+    <div class="feedback-inner">
+      <div class="feedback-icon">💡</div>
+      <div class="feedback-body">
+        <h4>「${h.microBehavior}」需要调整吗？</h4>
+        <p>创建以来完成率较低，可能是因为这个微行为还不够适合你。根据黄金行为理论，试试换一个<strong>既有用又愿意做</strong>的版本？</p>
+      </div>
+    </div>
+    <button class="btn-secondary" onclick="openEditHabitForFeedback(${habits.indexOf(h)})" style="width:100%;margin-top:12px;">✏️ 调整这个习惯</button>
+  `;
+}
+
+function openEditHabitForFeedback(index) {
+  currentDetailIndex = index;
+  openEditHabit();
 }
 
 // ===== 习惯详情 =====

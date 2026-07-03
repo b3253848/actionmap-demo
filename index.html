@@ -39,6 +39,7 @@
     <button class="add-btn" onclick="goToWizard()">+ 新建</button>
   </div>
   <div id="habit-list"></div>
+  <div class="feedback-card" id="feedback-card" style="display:none;"></div>
 </div>
 
 <!-- ===== 新建习惯向导 ===== -->
@@ -94,6 +95,69 @@
       <div style="font-size:13px;color:var(--light);margin-top:6px;">到对应的时间场景，记得完成它哦</div>
     </div>
     <button class="btn-primary" onclick="finishWizard()">回到首页</button>
+  </div>
+</div>
+
+<!-- ===== 自定义微行为页 ===== -->
+<div id="page-custom-micro" class="page custom-micro-page">
+  <div class="top-nav">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <h2>自定义微行为</h2>
+    <div style="width:36px;"></div>
+  </div>
+  <div class="custom-micro-content">
+    <div class="step-desc" style="text-align:center;margin-bottom:20px;">
+      根据黄金行为理论，找到<strong>有用 + 愿意做</strong>的行为。写下你自己的微习惯，适配你的真实生活。
+    </div>
+    <div class="form-group">
+      <label>微行为（你想做什么）</label>
+      <input type="text" id="custom-behavior" placeholder="例如：刷完牙后做2个深蹲" />
+    </div>
+    <div class="form-group">
+      <label>锚点（在什么之后做）</label>
+      <input type="text" id="custom-anchor" placeholder="例如：每天刷完牙后" />
+    </div>
+    <div class="form-group">
+      <label>环境提示（怎么让这件事更容易）</label>
+      <input type="text" id="custom-environment" placeholder="例如：把瑜伽垫放在床边" />
+    </div>
+    <div class="form-group">
+      <label>庆祝方式（完成后怎么给自己奖励）</label>
+      <input type="text" id="custom-celebrate" placeholder="例如：对自己说"太棒了"" />
+    </div>
+    <button class="btn-primary" onclick="finishCustomMicro()">确认创建</button>
+  </div>
+</div>
+
+<!-- ===== 编辑习惯页 ===== -->
+<div id="page-edit-habit" class="page edit-habit-page">
+  <div class="top-nav">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <h2>编辑习惯</h2>
+    <div style="width:36px;"></div>
+  </div>
+  <div class="edit-habit-content">
+    <div class="form-group">
+      <label>原始目标</label>
+      <input type="text" id="edit-goal" placeholder="你的目标" />
+    </div>
+    <div class="form-group">
+      <label>微行为</label>
+      <input type="text" id="edit-behavior" placeholder="微行为描述" />
+    </div>
+    <div class="form-group">
+      <label>锚点</label>
+      <input type="text" id="edit-anchor" placeholder="在什么之后做" />
+    </div>
+    <div class="form-group">
+      <label>环境提示</label>
+      <input type="text" id="edit-environment" placeholder="怎么让这件事更容易" />
+    </div>
+    <div class="form-group">
+      <label>庆祝方式</label>
+      <input type="text" id="edit-celebrate" placeholder="完成后怎么奖励自己" />
+    </div>
+    <button class="btn-primary" onclick="saveEditHabit()">保存修改</button>
   </div>
 </div>
 
@@ -156,7 +220,10 @@
   <div id="detail-plan"></div>
   <div class="section-title">本月打卡</div>
   <div class="calendar-grid" id="calendar-grid"></div>
-  <div style="padding:0 20px 20px;"><button class="btn-primary" id="detail-check-btn" onclick="checkInFromDetail()">今日打卡</button></div>
+  <div style="padding:0 20px 20px;display:flex;gap:10px;">
+  <button class="btn-primary" id="detail-check-btn" onclick="checkInFromDetail()" style="flex:1;">今日打卡</button>
+  <button class="btn-secondary" onclick="openEditHabit()" style="flex:1;">✏️ 编辑</button>
+</div>
 </div>
 
 <!-- ===== 我的页面 ===== -->

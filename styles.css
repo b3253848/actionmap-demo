@@ -245,3 +245,25 @@ body { max-width: 430px; margin: 0 auto; position: relative; }
 .quad-neutral .quad-tag { color: #B8860B; }
 .quad-waste { border-color: var(--light); background: var(--bg2); opacity: 0.7; }
 .quad-waste .quad-tag { color: var(--muted); }
+
+/* 自定义微行为 & 编辑页 */
+.custom-micro-content, .edit-habit-content { padding: 24px 20px 40px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.form-group input { width: 100%; padding: 12px 14px; border: 2px solid var(--bg2); border-radius: 12px; font-size: 15px; background: #fff; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+.form-group input:focus { border-color: var(--accent); }
+
+/* 按钮次级样式 */
+.btn-secondary { display: block; width: 100%; padding: 14px; border: 2px solid var(--bg2); border-radius: 14px; background: #fff; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; transition: all 0.2s; }
+.btn-secondary:hover { background: var(--bg2); }
+
+/* 反馈卡片 */
+.feedback-card { margin: 0 20px 16px; background: #FFF8E1; border: 1px solid #FFD54F; border-radius: 16px; padding: 16px; }
+.feedback-inner { display: flex; gap: 12px; align-items: flex-start; }
+.feedback-icon { font-size: 24px; flex-shrink: 0; }
+.feedback-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+.feedback-body p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+
+/* 自定义选项卡片 */
+.custom-option { border: 2px dashed var(--light); }
+.custom-option .check-mark { color: var(--light); }
