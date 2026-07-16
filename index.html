@@ -114,8 +114,20 @@
       <input type="text" id="custom-behavior" placeholder="例如：刷完牙后做2个深蹲" />
     </div>
     <div class="form-group">
-      <label>锚点（在什么之后做）</label>
-      <input type="text" id="custom-anchor" placeholder="例如：每天刷完牙后" />
+      <label>锚点（绑定在已有习惯之后）</label>
+      <input type="text" id="custom-anchor" placeholder="例如：刷完牙后、泡好茶后、吃完晚饭后" />
+      <div class="anchor-tips">
+        <div class="anchor-tips-title">💡 好锚点的秘诀：把新习惯"挂"在旧习惯后面</div>
+        <div class="anchor-examples">
+          <div class="anchor-chip">🦷 刷完牙 → 用牙线</div>
+          <div class="anchor-chip">🍵 泡好茶 → 翻开书看一行</div>
+          <div class="anchor-chip">🍚 吃完晚饭 → 出门慢走2分钟</div>
+          <div class="anchor-chip">🛏️ 躺到床上 → 做1次深呼吸</div>
+          <div class="anchor-chip">🚿 洗完澡 → 涂护手霜</div>
+          <div class="anchor-chip">☕ 冲好咖啡 → 写一句话日记</div>
+        </div>
+        <div class="anchor-tips-hint">已有习惯越固定，新习惯越容易扎根。选一个你每天都在做的事作为"挂钩点"。</div>
+      </div>
     </div>
     <div class="form-group">
       <label>环境提示（怎么让这件事更容易）</label>
@@ -126,6 +138,284 @@
       <input type="text" id="custom-celebrate" placeholder="例如：对自己说"太棒了"" />
     </div>
     <button class="btn-primary" onclick="finishCustomMicro()">确认创建</button>
+    <div class="design-entry" onclick="openAbilityDesign()">
+      <div class="design-entry-icon">🛠️</div>
+      <div class="design-entry-text">
+        <h4>如何设计适合自己的行为</h4>
+        <p>让它简单到不可能失败，找到你的黄金行为</p>
+      </div>
+      <div class="design-entry-arrow">›</div>
+    </div>
+    <div class="sim-entry" onclick="openSimulator()">
+      <div class="sim-entry-icon">🔮</div>
+      <div class="sim-entry-text">
+        <h4>看看30年后的自己</h4>
+        <p>坚持 vs 放弃，人生会有多大不同？</p>
+      </div>
+      <div class="sim-entry-arrow">›</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 能力设计页 ===== -->
+<div id="page-ability-design" class="page ability-design-page">
+  <div class="top-nav">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <h2>设计适合自己的行为</h2>
+    <div style="width:36px;"></div>
+  </div>
+  <div class="ability-content">
+    <div class="ability-hero">
+      <div class="ability-hero-icon">🎯</div>
+      <p class="ability-hero-title">黄金行为 = 有用 + 愿意做 + 做得到</p>
+    </div>
+
+    <div class="ability-section">
+      <h3>🧩 第一步：黄金行为四象限</h3>
+      <p>在纸上列出所有和目标相关的行为，放进下面四个象限。只有落在<strong>"黄金行为"</strong>象限里的，才值得执行。</p>
+      <div class="theory-quadrant">
+        <div class="quad-row">
+          <div class="quad-cell quad-good">
+            <div class="quad-tag">✨ 黄金行为</div>
+            <div class="quad-title">有用 + 愿意做</div>
+            <p>对目标有帮助，且你发自内心想做。找到它，你就成功了一半。</p>
+          </div>
+          <div class="quad-cell quad-bad">
+            <div class="quad-tag">⚠️ 阻力行为</div>
+            <div class="quad-title">有用 + 不愿意做</div>
+            <p>虽然有用，但你内心抗拒。需要把它拆成更小的版本，降低难度。</p>
+          </div>
+        </div>
+        <div class="quad-row">
+          <div class="quad-cell quad-neutral">
+            <div class="quad-tag">🌀 陷阱行为</div>
+            <div class="quad-title">没用 + 愿意做</div>
+            <p>做起来轻松，但对目标没有实质帮助。只是消费了虚假成就感。</p>
+          </div>
+          <div class="quad-cell quad-waste">
+            <div class="quad-tag">❌ 摒弃行为</div>
+            <div class="quad-title">没用 + 不愿意做</div>
+            <p>既没有帮助，你也不想做。直接放弃，不要浪费任何精力。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ability-section">
+      <h3>🔧 第二步：缩小行为，让能力足够</h3>
+      <p>福格博士说：<strong>"让行为变简单，是行为设计的核心策略。"</strong></p>
+      <p>当你把目标缩小到"不可能失败"的程度，能力就从"困难"降到了"超级简单"。</p>
+      <div class="ability-example">
+        <div class="ability-example-title">📌 缩小行为的示例</div>
+        <div class="ability-example-row">
+          <div class="ability-example-from">每天跑步30分钟</div>
+          <div class="ability-example-arrow">→</div>
+          <div class="ability-example-to">每天穿上跑鞋站在门口</div>
+        </div>
+        <div class="ability-example-row">
+          <div class="ability-example-from">每天读1小时书</div>
+          <div class="ability-example-arrow">→</div>
+          <div class="ability-example-to">每天翻开书看一行字</div>
+        </div>
+        <div class="ability-example-row">
+          <div class="ability-example-from">每天做50个俯卧撑</div>
+          <div class="ability-example-arrow">→</div>
+          <div class="ability-example-to">每天做1个俯卧撑</div>
+        </div>
+        <div class="ability-example-row">
+          <div class="ability-example-from">每天写500字</div>
+          <div class="ability-example-arrow">→</div>
+          <div class="ability-example-to">每天打开文档写一句话</div>
+        </div>
+      </div>
+      <div class="ability-highlight">
+        <strong>核心原则：</strong>不是"我要更努力"，而是"我要让这件事简单到不可能失败"。<br>
+        <span style="font-size:13px;color:var(--muted);">如果你做不到，说明它还不够小。继续缩小，直到你觉得"这太简单了，不做反而不好意思"。</span>
+      </div>
+    </div>
+
+    <div class="ability-section">
+      <h3>🔗 第三步：能力链条 — 你的行为卡在哪里？</h3>
+      <p>福格博士提出，行为需要同时满足 <strong>5 个能力条件</strong>，就像一条链条——只要有一环断裂，行为就不会发生。</p>
+      <div class="ability-chain">
+        <div class="chain-item">
+          <div class="chain-icon">⏰</div>
+          <div class="chain-title">时间</div>
+          <div class="chain-desc">你有足够的时间做这件事吗？</div>
+          <div class="chain-example">原版："读30分钟" → 需要30分钟<br>优化："看一行字" → 只需5秒 ✅</div>
+        </div>
+        <div class="chain-connector"></div>
+        <div class="chain-item">
+          <div class="chain-icon">💪</div>
+          <div class="chain-title">体力</div>
+          <div class="chain-desc">你的身体能完成这件事吗？</div>
+          <div class="chain-example">原版："跑5公里" → 体力消耗大<br>优化："穿上跑鞋" → 几乎不费力 ✅</div>
+        </div>
+        <div class="chain-connector"></div>
+        <div class="chain-item">
+          <div class="chain-icon">🧠</div>
+          <div class="chain-title">脑力</div>
+          <div class="chain-desc">这件事需要复杂思考吗？</div>
+          <div class="chain-example">原版："学完一章数学" → 需要高度专注<br>优化："做1道口算题" → 轻松无负担 ✅</div>
+        </div>
+        <div class="chain-connector"></div>
+        <div class="chain-item">
+          <div class="chain-icon">💰</div>
+          <div class="chain-title">资金</div>
+          <div class="chain-desc">这件事需要花钱吗？</div>
+          <div class="chain-example">原版："买一个瑜伽垫" → 需要花钱<br>优化："用现有毛巾做拉伸" → 零成本 ✅</div>
+        </div>
+        <div class="chain-connector"></div>
+        <div class="chain-item">
+          <div class="chain-icon">📅</div>
+          <div class="chain-title">日程</div>
+          <div class="chain-desc">这件事能融入你的日常安排吗？</div>
+          <div class="chain-example">原版："周六下午专门去健身房" → 需要专门安排<br>优化："刷完牙后做2个深蹲" → 锚定已有习惯 ✅</div>
+        </div>
+      </div>
+      <div class="ability-highlight">
+        <strong>自检方法：</strong>从这5个维度审视你的微行为。如果任何一个觉得"有压力"，就继续缩小它，直到5个维度都轻松通过。
+      </div>
+    </div>
+
+    <div class="ability-section">
+      <h3>🚧 第四步：常见的能力障碍与解决方案</h3>
+      <div class="ability-obstacle">
+        <div class="ability-obstacle-title">❌ "我没时间"</div>
+        <div class="ability-obstacle-solution">✅ 把行为缩小到30秒以内。比如"做1个深蹲"只需要3秒，"看一行字"只需要5秒。</div>
+      </div>
+      <div class="ability-obstacle">
+        <div class="ability-obstacle-title">❌ "我太累了"</div>
+        <div class="ability-obstacle-solution">✅ 把行为缩小到"最累的时候也能完成"。比如"深呼吸1次"、"站起来1秒"。</div>
+      </div>
+      <div class="ability-obstacle">
+        <div class="ability-obstacle-title">❌ "我没有动力"</div>
+        <div class="ability-obstacle-solution">✅ 不要把动力和难度挂钩。微习惯不需要动力，因为它实在太简单了。</div>
+      </div>
+      <div class="ability-obstacle">
+        <div class="ability-obstacle-title">❌ "我记性不好"</div>
+        <div class="ability-obstacle-solution">✅ 用锚点绑定已有习惯。比如"刷完牙后做"、"泡好茶后做"，让提示自然出现。</div>
+      </div>
+    </div>
+
+    <div class="ability-section">
+      <h3>🧠 为什么"穿跑鞋"这么简单的行为也有用？</h3>
+      <p>大脑不在乎行为的大小，只在乎<strong>行为的一致性</strong>。当你每天穿上跑鞋站在门口，你在做三件至关重要的事：</p>
+      <p><strong>1. 建立身份认同</strong> —— "我是一个跑步的人"，这个身份会推动你继续行动。</p>
+      <p><strong>2. 创造行为动量</strong> —— 站在门口的那一刻，走出门的概率从0%飙升到80%。</p>
+      <p><strong>3. 重塑神经回路</strong> —— 持续重复一个微小行为，大脑会逐渐把它自动化。</p>
+      <div class="ability-highlight">
+        "种一棵树最好的时间是十年前，其次是现在。"<br>
+        而穿上跑鞋，就是"现在"。
+      </div>
+    </div>
+
+    <div class="ability-section">
+      <h3>📍 第五步：设计好你的"锚点"——让提示自动出现</h3>
+      <p>福格博士把"提示"称为行为发生的<strong>触发器</strong>。最好的提示不是闹钟，而是<strong>把新习惯绑定在一个已有习惯之后</strong>。</p>
+      <div class="ability-example">
+        <div class="ability-example-title">📌 锚点设计的黄金公式</div>
+        <div class="ability-highlight" style="margin-top:0;font-size:16px;">
+          <strong>在我「已有习惯」之后，我会「新微行为」</strong>
+        </div>
+        <div class="ability-example-row" style="margin-top:12px;">
+          <div class="ability-example-from" style="text-decoration:none;color:var(--ink);font-weight:600;">刷完牙</div>
+          <div class="ability-example-arrow">+</div>
+          <div class="ability-example-to">用牙线清洁1颗牙</div>
+        </div>
+        <div class="ability-example-row">
+          <div class="ability-example-from" style="text-decoration:none;color:var(--ink);font-weight:600;">泡好茶</div>
+          <div class="ability-example-arrow">+</div>
+          <div class="ability-example-to">翻开书看一行字</div>
+        </div>
+        <div class="ability-example-row">
+          <div class="ability-example-from" style="text-decoration:none;color:var(--ink);font-weight:600;">吃完晚饭</div>
+          <div class="ability-example-arrow">+</div>
+          <div class="ability-example-to">出门慢走2分钟</div>
+        </div>
+        <div class="ability-example-row">
+          <div class="ability-example-from" style="text-decoration:none;color:var(--ink);font-weight:600;">躺到床上</div>
+          <div class="ability-example-arrow">+</div>
+          <div class="ability-example-to">做1次深呼吸</div>
+        </div>
+        <div class="ability-example-row">
+          <div class="ability-example-from" style="text-decoration:none;color:var(--ink);font-weight:600;">冲好咖啡</div>
+          <div class="ability-example-arrow">+</div>
+          <div class="ability-example-to">写一句话日记</div>
+        </div>
+      </div>
+      <div class="ability-obstacle">
+        <div class="ability-obstacle-title">🔑 好锚点的3个标准</div>
+        <div class="ability-obstacle-solution">
+          1. <strong>固定频率</strong>：已有习惯每天都要做（如刷牙、吃饭）<br>
+          2. <strong>精确匹配</strong>：新习惯和旧习惯"地点相同"或"主题相关"<br>
+          3. <strong>自然衔接</strong>：旧习惯结束后，新习惯立刻跟上，不留空隙
+        </div>
+      </div>
+      <div class="ability-obstacle">
+        <div class="ability-obstacle-title">⚠️ 避免这些糟糕的锚点</div>
+        <div class="ability-obstacle-solution" style="color:#e74c3c;">
+          ❌ "下班后做" —— 下班时间不确定<br>
+          ❌ "有空的时候做" —— "有空"永远不会来<br>
+          ❌ "早上做" —— 早上哪个时刻？太模糊<br>
+          ✅ 正确的锚点必须精确到"某个具体动作完成后"
+        </div>
+      </div>
+    </div>
+
+    <div class="ability-section">
+      <h3>💡 给你的自检清单</h3>
+      <div class="ability-checklist">
+        <label class="ability-check-item"><input type="checkbox"> 这个行为对我的目标有用吗？</label>
+        <label class="ability-check-item"><input type="checkbox"> 我愿意做这件事吗？</label>
+        <label class="ability-check-item"><input type="checkbox"> 这件事简单到"不可能失败"吗？</label>
+        <label class="ability-check-item"><input type="checkbox"> 我有一个"做完XX后立即做"的精确锚点吗？</label>
+        <label class="ability-check-item"><input type="checkbox"> 完成后我会给自己一个小庆祝吗？</label>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:12px;">如果5个都勾选，恭喜你找到了一个<strong>黄金微行为</strong>！记住核心公式：<strong>有用 + 愿意做 + 做得到 + 有锚点 + 有庆祝 = 必然成功</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 人生模拟器页 ===== -->
+<div id="page-simulator" class="page simulator-page">
+  <div class="top-nav">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <h2>人生模拟器</h2>
+    <div style="width:36px;"></div>
+  </div>
+  <div class="sim-content">
+    <div class="sim-intro">
+      <p>如果从今天开始，你<strong>每天坚持</strong>这个微行为，30年后会怎样？如果<strong>完全放弃</strong>呢？</p>
+    </div>
+    <div class="sim-goal-display" id="sim-goal-display"></div>
+    <div class="sim-time-selector">
+      <button class="sim-time-btn active" onclick="setSimYears(10, this)">10年后</button>
+      <button class="sim-time-btn" onclick="setSimYears(20, this)">20年后</button>
+      <button class="sim-time-btn" onclick="setSimYears(30, this)">30年后</button>
+      <button class="sim-time-btn" onclick="setSimYears(40, this)">40年后</button>
+    </div>
+    <div class="sim-compare">
+      <div class="sim-side sim-stick">
+        <div class="sim-side-header">
+          <span class="sim-emoji">🔥</span>
+          <span>每天坚持</span>
+        </div>
+        <div id="sim-stick-result" class="sim-result"></div>
+      </div>
+      <div class="sim-divider">
+        <div class="sim-vs">VS</div>
+      </div>
+      <div class="sim-side sim-quit">
+        <div class="sim-side-header">
+          <span class="sim-emoji">😴</span>
+          <span>完全放弃</span>
+        </div>
+        <div id="sim-quit-result" class="sim-result"></div>
+      </div>
+    </div>
+    <div class="sim-summary" id="sim-summary"></div>
+    <div class="sim-quote" id="sim-quote"></div>
   </div>
 </div>
 
@@ -223,6 +513,9 @@
   <div style="padding:0 20px 20px;display:flex;gap:10px;">
   <button class="btn-primary" id="detail-check-btn" onclick="checkInFromDetail()" style="flex:1;">今日打卡</button>
   <button class="btn-secondary" onclick="openEditHabit()" style="flex:1;">✏️ 编辑</button>
+</div>
+<div style="padding:0 20px 20px;">
+  <button class="btn-danger" onclick="deleteCurrentHabit()">🗑️ 删除这个习惯</button>
 </div>
 </div>
 
@@ -391,3 +684,4 @@
 <script src="app.js"></script>
 </body>
 </html>
+

@@ -256,6 +256,8 @@ body { max-width: 430px; margin: 0 auto; position: relative; }
 /* 按钮次级样式 */
 .btn-secondary { display: block; width: 100%; padding: 14px; border: 2px solid var(--bg2); border-radius: 14px; background: #fff; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; transition: all 0.2s; }
 .btn-secondary:hover { background: var(--bg2); }
+.btn-danger { display: block; width: 100%; padding: 14px; border: none; border-radius: 14px; background: #fff0f0; font-size: 15px; font-weight: 600; color: #e74c3c; cursor: pointer; transition: all 0.2s; border: 2px solid #ffcccc; }
+.btn-danger:hover { background: #ffe0e0; }
 
 /* 反馈卡片 */
 .feedback-card { margin: 0 20px 16px; background: #FFF8E1; border: 1px solid #FFD54F; border-radius: 16px; padding: 16px; }
@@ -267,3 +269,91 @@ body { max-width: 430px; margin: 0 auto; position: relative; }
 /* 自定义选项卡片 */
 .custom-option { border: 2px dashed var(--light); }
 .custom-option .check-mark { color: var(--light); }
+
+/* 能力设计入口 */
+.design-entry { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 16px; padding: 16px 18px; margin: 20px 20px 0; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: transform 0.2s; }
+.design-entry:active { transform: scale(0.98); }
+.design-entry-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.design-entry-text { flex: 1; }
+.design-entry-text h4 { font-size: 15px; font-weight: 600; margin-bottom: 2px; color: #fff; }
+.design-entry-text p { font-size: 13px; color: rgba(255,255,255,0.8); }
+.design-entry-arrow { font-size: 20px; color: rgba(255,255,255,0.6); }
+
+/* 模拟器入口 */
+.sim-entry { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; padding: 16px 18px; margin: 20px 20px 0; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: transform 0.2s; }
+.sim-entry:active { transform: scale(0.98); }
+.sim-entry-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.sim-entry-text { flex: 1; }
+.sim-entry-text h4 { font-size: 15px; font-weight: 600; margin-bottom: 2px; color: #fff; }
+.sim-entry-text p { font-size: 13px; color: rgba(255,255,255,0.8); }
+.sim-entry-arrow { font-size: 20px; color: rgba(255,255,255,0.6); }
+
+/* 能力设计页面 */
+.ability-design-page { background: var(--bg); }
+.ability-content { padding: 24px 20px 40px; }
+.ability-hero { text-align: center; margin-bottom: 24px; }
+.ability-hero-icon { font-size: 36px; margin-bottom: 8px; }
+.ability-hero-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+.ability-section { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.ability-section h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+.ability-section p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 10px; }
+.ability-section p:last-child { margin-bottom: 0; }
+.ability-example { background: var(--bg2); border-radius: 12px; padding: 16px; margin: 16px 0; }
+.ability-example-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+.ability-example-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+.ability-example-row:last-child { margin-bottom: 0; }
+.ability-example-from { flex: 1; color: var(--muted); text-decoration: line-through; }
+.ability-example-arrow { color: var(--accent); font-weight: 700; }
+.ability-example-to { flex: 1; color: var(--green-dark); font-weight: 600; }
+.ability-highlight { background: var(--accent-light); border-radius: 12px; padding: 16px; margin-top: 12px; text-align: center; font-size: 15px; color: var(--accent-dark); line-height: 1.6; }
+.ability-chain { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 16px 0; }
+.chain-item { background: var(--bg2); border-radius: 14px; padding: 14px; width: 100%; text-align: center; }
+.chain-icon { font-size: 24px; margin-bottom: 4px; }
+.chain-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.chain-desc { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.chain-example { font-size: 12px; color: var(--muted); line-height: 1.6; background: #fff; border-radius: 8px; padding: 8px 10px; text-align: left; }
+.chain-connector { width: 3px; height: 16px; background: var(--accent); border-radius: 2px; }
+.ability-obstacle { background: var(--bg2); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.ability-obstacle:last-child { margin-bottom: 0; }
+.ability-obstacle-title { font-size: 14px; font-weight: 700; color: #e74c3c; margin-bottom: 6px; }
+.ability-obstacle-solution { font-size: 13px; color: var(--green-dark); line-height: 1.6; }
+.ability-checklist { display: flex; flex-direction: column; gap: 10px; }
+.ability-check-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink); cursor: pointer; }
+.ability-check-item input { width: 18px; height: 18px; accent-color: var(--green); }
+
+/* 锚点提示 */
+.anchor-tips { background: var(--bg2); border-radius: 12px; padding: 14px; margin-top: 10px; }
+.anchor-tips-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.anchor-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.anchor-chip { background: #fff; border-radius: 20px; padding: 6px 12px; font-size: 12px; color: var(--muted); border: 1px solid var(--bg2); }
+.anchor-tips-hint { font-size: 12px; color: var(--light); line-height: 1.5; }
+
+/* 人生模拟器 */
+.sim-content { padding: 24px 20px 40px; }
+.sim-intro { text-align: center; margin-bottom: 20px; }
+.sim-intro p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+.sim-goal-display { background: var(--bg2); border-radius: 14px; padding: 14px 18px; text-align: center; margin-bottom: 20px; }
+.sim-goal-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.sim-goal-text { font-size: 17px; font-weight: 700; color: var(--accent); }
+.sim-time-selector { display: flex; gap: 8px; margin-bottom: 20px; justify-content: center; }
+.sim-time-btn { padding: 8px 16px; border: 2px solid var(--bg2); border-radius: 20px; background: #fff; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+.sim-time-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sim-compare { display: flex; gap: 12px; margin-bottom: 20px; }
+.sim-side { flex: 1; background: #fff; border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+.sim-side-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; font-weight: 700; }
+.sim-stick .sim-side-header { color: var(--green-dark); }
+.sim-quit .sim-side-header { color: #e74c3c; }
+.sim-emoji { font-size: 20px; }
+.sim-divider { display: flex; align-items: center; justify-content: center; }
+.sim-vs { background: var(--bg2); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+.sim-item { margin-bottom: 14px; }
+.sim-item:last-child { margin-bottom: 0; }
+.sim-item-num { font-size: 20px; font-weight: 800; margin-bottom: 2px; }
+.sim-stick .sim-item-num { color: var(--green-dark); }
+.sim-quit .sim-item-num { color: #e74c3c; }
+.sim-item-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.sim-summary { background: var(--accent-light); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+.sim-summary p { font-size: 14px; color: var(--accent-dark); line-height: 1.8; margin: 0; }
+.sim-quote { text-align: center; padding: 16px 0; }
+.sim-quote p { font-size: 14px; color: var(--muted); font-style: italic; line-height: 1.6; margin: 0; }
+

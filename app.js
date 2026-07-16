@@ -43,8 +43,9 @@ function goToPage(page) {
   document.getElementById('page-' + page).classList.add('active');
   currentPage = page;
 
-  // 理论页不显示底部导航高亮（用户还需要回去）
-  if (page === 'welcome') {
+  // 中间流程页面不显示底部导航栏
+  const noNavPages = ['welcome', 'wizard', 'diagnosis', 'report', 'detail', 'custom-micro', 'simulator', 'ability-design', 'edit-habit'];
+  if (noNavPages.includes(page)) {
     document.getElementById('bottom-nav').style.display = 'none';
   } else {
     document.getElementById('bottom-nav').style.display = 'flex';
@@ -64,6 +65,8 @@ function goBack() {
   else if (currentPage === 'detail') { goToPage('home'); }
   else if (currentPage === 'custom-micro') { goToPage('wizard'); }
   else if (currentPage === 'edit-habit') { goToPage('detail'); }
+  else if (currentPage === 'simulator') { goToPage('custom-micro'); }
+  else if (currentPage === 'ability-design') { goToPage('custom-micro'); }
   else if (currentPage === 'theory') { goToPage('profile'); }
   else { goToPage('home'); }
 }
@@ -489,6 +492,188 @@ function openCustomMicro() {
   goToPage('custom-micro');
 }
 
+function openAbilityDesign() {
+  goToPage('ability-design');
+}
+
+// ===== 人生模拟器 =====
+let simYears = 10;
+
+function deleteCurrentHabit() {
+  try {
+    const habits = Storage.get('habits') || [];
+    if (currentDetailIndex < 0 || currentDetailIndex >= habits.length) return;
+    const h = habits[currentDetailIndex];
+    const name = h.microBehavior || h.goal || '这个习惯';
+    if (!confirm('确定要删除「' + name + '」吗？所有打卡记录和统计数据将被清空，无法恢复。')) return;
+    habits.splice(currentDetailIndex, 1);
+    Storage.set('habits', habits);
+    currentDetailIndex = -1;
+    goToPage('home');
+  } catch (e) {
+    console.error('删除失败:', e);
+    alert('删除失败，请刷新页面重试');
+  }
+}
+
+function openSimulator() {
+  const goal = wizardData.goal || '养成一个好习惯';
+  document.getElementById('sim-goal-display').innerHTML = '<span class="sim-goal-label">你的目标</span><span class="sim-goal-text">' + goal + '</span>';
+  renderSimulation(goal);
+  goToPage('simulator');
+}
+
+function setSimYears(years, btn) {
+  simYears = years;
+  document.querySelectorAll('.sim-time-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const goal = wizardData.goal || '养成一个好习惯';
+  renderSimulation(goal);
+}
+
+function renderSimulation(goal) {
+  const data = getSimData(goal, simYears);
+  const stickEl = document.getElementById('sim-stick-result');
+  const quitEl = document.getElementById('sim-quit-result');
+  const summaryEl = document.getElementById('sim-summary');
+  const quoteEl = document.getElementById('sim-quote');
+
+  stickEl.innerHTML = data.stick.map(item =>
+    '<div class="sim-item"><div class="sim-item-num">' + item.num + '</div><div class="sim-item-text">' + item.text + '</div></div>'
+  ).join('');
+
+  quitEl.innerHTML = data.quit.map(item =>
+    '<div class="sim-item"><div class="sim-item-num">' + item.num + '</div><div class="sim-item-text">' + item.text + '</div></div>'
+  ).join('');
+
+  summaryEl.innerHTML = '<p>' + data.summary + '</p>';
+  quoteEl.innerHTML = '<p>' + data.quote + '</p>';
+}
+
+function getSimData(goal, years) {
+  const g = goal.toLowerCase();
+  // 根据目标关键词匹配不同的模拟数据
+  if (/跑步|运动|健身|锻炼|游泳|骑车|瑜伽|散步|走路|深蹲/.test(g)) {
+    return getExerciseSim(years);
+  } else if (/读书|阅读|看书|学习|学|考试|英语|编程|写|背|练/.test(g)) {
+    return getStudySim(years);
+  } else if (/早起|起床|早睡|睡眠|睡觉|冥想|打坐|深呼吸|放松|正念/.test(g)) {
+    return getHealthSim(years);
+  } else if (/喝水|饮水|吃蔬菜|吃水果|健康饮食|少喝|戒酒|戒烟|少吃/.test(g)) {
+    return getDietSim(years);
+  } else {
+    return getGenericSim(years);
+  }
+}
+
+function getExerciseSim(y) {
+  const runKm = (y * 365 * 3).toLocaleString();
+  const cal = (y * 365 * 150).toLocaleString();
+  const kg = (y * 365 * 150 / 7700).toFixed(0);
+  return {
+    stick: [
+      { num: runKm + ' km', text: '累计运动距离，相当于绕地球' + Math.round(y * 365 * 3 / 40075 * 100) + '%圈' },
+      { num: cal + ' kcal', text: '消耗热量，相当于少长' + kg + '公斤脂肪' },
+      { num: Math.min(99, 30 + y * 2) + '%', text: '心血管疾病风险降低' },
+      { num: y >= 20 ? '显著延缓' : '逐步改善', text: '身体机能衰老速度' }
+    ],
+    quit: [
+      { num: '0 km', text: y + '年没有规律运动' },
+      { num: '+' + Math.round(y * 1.5) + ' kg', text: '平均体重增长' },
+      { num: y >= 20 ? '高' : '中等', text: '慢性病风险等级' },
+      { num: '提前', text: '身体机能退化比同龄人更早' }
+    ],
+    summary: '坚持' + y + '年，你累计运动' + runKm + '公里，燃烧' + cal + '千卡热量。你的心肺功能、骨密度、代谢水平都远超同龄人。而放弃的人，体重平均多涨' + Math.round(y * 1.5) + '公斤，慢性病风险逐年攀升。',
+    quote: '"你的身体是你唯一终身居住的地方。照顾好它，它就会照顾好你。" —— 吉姆·罗恩'
+  };
+}
+
+function getStudySim(y) {
+  const books = Math.round(y * 365 * 15 / 60);
+  const hours = (y * 365 * 15 / 60).toFixed(0);
+  const skills = Math.min(y, 8);
+  return {
+    stick: [
+      { num: books + ' 本', text: '读完的书籍（每天15分钟）' },
+      { num: hours + ' 小时', text: '累计学习时长' },
+      { num: skills + '+ 项', text: '掌握的技能或知识领域' },
+      { num: y >= 20 ? '专家级' : y >= 10 ? '精通' : '熟练', text: '专业能力水平' }
+    ],
+    quit: [
+      { num: '0 本', text: y + '年没有完整读完一本书' },
+      { num: '停滞', text: '知识储备没有增长' },
+      { num: y >= 10 ? '被淘汰' : '落后', text: '在快速变化的时代中' },
+      { num: '后悔', text: '"如果当初坚持下来就好了"' }
+    ],
+    summary: '坚持' + y + '年，你读了约' + books + '本书，积累了' + hours + '小时的学习时间。1万小时定律告诉你，这足以让你在任何领域成为专家。而放弃的人，知识储备停留在今天，在未来的竞争中逐渐失去优势。',
+    quote: '"每天进步一点点，一年后你会惊讶于自己的成长。" —— 詹姆斯·克莱尔'
+  };
+}
+
+function getHealthSim(y) {
+  const goodDays = Math.round(y * 365 * 0.85);
+  const badDays = y * 365 - goodDays;
+  return {
+    stick: [
+      { num: goodDays + ' 天', text: '精力充沛、状态良好的日子' },
+      { num: Math.min(95, 65 + y) + '%', text: '整体健康评分' },
+      { num: y >= 10 ? '显著降低' : '逐步降低', text: '压力和焦虑水平' },
+      { num: '更好', text: '睡眠质量、免疫力、情绪稳定性' }
+    ],
+    quit: [
+      { num: badDays + ' 天', text: '疲惫、焦虑、低效的日子' },
+      { num: y >= 20 ? ' chronic' : '亚健康', text: '身体状况趋向' },
+      { num: '更高', text: '失眠、焦虑、抑郁的发生率' },
+      { num: '恶性循环', text: '状态差 → 更不想行动 → 状态更差' }
+    ],
+    summary: '坚持' + y + '年，你有' + goodDays + '天精力充沛、情绪稳定。良好的作息和冥想习惯让你的大脑更清晰、反应更快、抗压能力更强。而放弃的人，长期睡眠不足和高压状态，会显著增加焦虑和抑郁的风险。',
+    quote: '"早睡早起不是自律，而是对自己最基本的善待。" —— 无名'
+  };
+}
+
+function getDietSim(y) {
+  const glasses = y * 365;
+  const liters = (glasses * 0.25).toFixed(0);
+  return {
+    stick: [
+      { num: glasses + ' 杯', text: '累计喝水量（每天8杯）' },
+      { num: liters + ' 升', text: '相当于' + Math.round(liters / 50) + '个浴缸的水量' },
+      { num: Math.min(90, 60 + y) + '%', text: '消化系统和代谢健康度' },
+      { num: '更年轻', text: '皮肤状态、身体机能' }
+    ],
+    quit: [
+      { num: '长期缺水', text: '身体始终处于亚脱水状态' },
+      { num: '加速', text: '器官老化、皮肤变差' },
+      { num: '更高', text: '结石、代谢疾病的风险' },
+      { num: '疲惫', text: '永远是"没精神"的状态' }
+    ],
+    summary: '坚持' + y + '年，你累计喝下' + glasses + '杯水。充足的水分让每一个细胞正常运转，你的皮肤、消化、代谢都比同龄人更年轻。而长期缺水的人，身体加速老化，慢性疲劳如影随形。',
+    quote: '"健康不是一切，但没有健康就没有一切。" —— 叔本华'
+  };
+}
+
+function getGenericSim(y) {
+  const days = y * 365;
+  const hours = (days * 5 / 60).toFixed(0);
+  return {
+    stick: [
+      { num: days + ' 天', text: '坚持一个微小行为的总天数' },
+      { num: hours + ' 小时', text: '累计投入时间（每天5分钟）' },
+      { num: '复利效应', text: '微小行动的积累会产生指数级变化' },
+      { num: '身份重塑', text: '从"想做的事"变成"我是谁"' }
+    ],
+    quit: [
+      { num: '0 天', text: y + '年里没有任何改变' },
+      { num: '原地踏步', text: '和今天一模一样' },
+      { num: '遗憾', text: '"我本可以..."' },
+      { num: '信心下降', text: '每一次放弃都在削弱"我能做到"的信念' }
+    ],
+    summary: '坚持' + y + '年，就是' + days + '天的微小行动。每天5分钟，累计' + hours + '小时。这不是意志力的胜利，而是选择的胜利——你选择让时间成为你的朋友，而不是敌人。复利效应告诉我们：持续的小投入，终将产生惊人的回报。',
+    quote: '"我们重复做的事情，就是我们。优秀不是一种行为，而是一种习惯。" —— 亚里士多德'
+  };
+}
+
+
 function finishCustomMicro() {
   const behavior = document.getElementById('custom-behavior').value.trim();
   const anchor = document.getElementById('custom-anchor').value.trim();
@@ -738,3 +923,4 @@ function showAchievementToast(msg) {
 
 // ===== 启动 =====
 init();
+
